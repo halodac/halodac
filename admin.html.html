@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALO Admin Panel</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4;}
+header{background:black;color:white;text-align:center;padding:20px;}
+.container{padding:20px;}
+input,select{padding:8px;margin:5px;width:200px;}
+button{padding:10px;margin:5px;background:black;color:white;border:none;cursor:pointer;}
+.card{border:1px solid gray;padding:10px;margin:10px;background:white;}
+</style>
+
+<script>
+// Password protection
+var password = prompt("Enter admin password:");
+if(password !== "halo5531"){ alert("Wrong password!"); window.location.href = "index.html"; }
+
+// Products list
+let products = [
+  {name:"HALO Shirt", price:500, image:"images/shirt1.jpg", sold:0},
+  {name:"HALO Hoodie", price:1200, image:"images/hoodie1.jpg", sold:0},
+  {name:"HALO Pants", price:900, image:"images/pants1.jpg", sold:0}
+];
+
+// Show products
+function showProducts(){
+  let container = document.getElementById("productList");
+  container.innerHTML = "";
+  products.forEach((p,i)=>{
+    let div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <img src="${p.image}" width="100%">
+      <h3>${p.name}</h3>
+      <p>Price: ${p.price} Tk</p>
+      <p>Sold: ${p.sold}</p>
+      <button onclick="removeProduct(${i})">Remove</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// Add product manually
+function addProduct(){
+  let name = document.getElementById("name").value;
+  let price = document.getElementById("price").value;
+  let image = document.getElementById("image").value;
+  products.push({name:name, price:price, image:image, sold:0});
+  showProducts();
+}
+
+// Remove product
+function removeProduct(i){
+  products.splice(i,1);
+  showProducts();
+}
+
+// Auto sold count from Google Sheets CSV
+function updateSoldCount(){
+  const csvUrl = "https://docs.google.com/spreadsheets/d/1FT_8noHJDYhexw8gXxBELW0V9FZSoIcFEAVMJyRTb_w/edit?usp=sharing"; // Published Google Sheet CSV
+
+  fetch(csvUrl)
+    .then(response => response.text())
+    .then(data => {
+        const rows = data.split("\n").slice(1);
+        products.forEach(p=>p.sold=0);
+
+        rows.forEach(row=>{
+            let cols = row.split(",");
+            let productName = cols[3]; // adjust if needed
+            let quantity = parseInt(cols[4]) || 1;
+            products.forEach(p=>{
+                if(p.name === productName) p.sold += quantity;
+            });
+        });
+
+        showProducts();
+    });
+}
+
+// Refresh sold count every 30 seconds
+setInterval(updateSoldCount, 30000);
+
+window.onload = ()=>{ showProducts(); updateSoldCount(); };
+</script>
+</head>
+<body>
+
+<header>
+<h1>HALO Admin Panel</h1>
+<p>Manage Products & Track Sales</p>
+</header>
+
+<div class="container">
+<h2>Add New Product</h2>
+<input type="text" id="name" placeholder="Product Name">
+<input type="number" id="price" placeholder="Price">
+<input type="text" id="image" placeholder="Image Path e.g., images/new.jpg">
+<button onclick="addProduct()">Add Product</button>
+
+<h2>Current Products</h2>
+<div id="productList"></div>
+
+<h2>Orders</h2>
+<p>Check your <a href="https://docs.google.com/forms/d/e/1FAIpQLScSJ6w-bvVj0Q3j5-Fy_EJKgwRBJymfMLk88xqWun2m8c2EBA/viewform?usp=header" target="_blank">Google Form Responses</a> for details.</p>
+</div>
+
+</body>
+</html>

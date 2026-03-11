@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALO Clothing</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4;}
+header{background:black;color:white;text-align:center;padding:20px;}
+.products{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:20px;}
+.card{background:white;width:230px;padding:10px;text-align:center;box-shadow:0 0 5px gray;}
+.card img{width:100%;}
+.order{background:black;color:white;padding:10px;text-decoration:none;display:inline-block;margin-top:5px;}
+.instagram{text-align:center;padding:30px;}
+.instagram a{background:#E1306C;color:white;padding:10px;text-decoration:none;}
+footer{background:black;color:white;text-align:center;padding:10px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>HALO</h1>
+<p>Streetwear Brand</p>
+</header>
+
+<div class="products">
+
+<div class="card">
+<img src="images/shirt1.jpg" alt="HALO Shirt">
+<h3>HALO Shirt</h3>
+<p>500 Tk</p>
+<a class="order" href="https://docs.google.com/forms/d/e/1FAIpQLScSJ6w-bvVj0Q3j5-Fy_EJKgwRBJymfMLk88xqWun2m8c2EBA/viewform?usp=header" target="_blank">Order</a>
+</div>
+
+<div class="card">
+<img src="images/hoodie1.jpg" alt="HALO Hoodie">
+<h3>HALO Hoodie</h3>
+<p>1200 Tk</p>
+<a class="order" href="https://docs.google.com/forms/d/e/1FAIpQLScSJ6w-bvVj0Q3j5-Fy_EJKgwRBJymfMLk88xqWun2m8c2EBA/viewform?usp=header" target="_blank">Order</a>
+</div>
+
+<div class="card">
+<img src="images/pants1.jpg" alt="HALO Pants">
+<h3>HALO Pants</h3>
+<p>900 Tk</p>
+<a class="order" href="https://docs.google.com/forms/d/e/1FAIpQLScSJ6w-bvVj0Q3j5-Fy_EJKgwRBJymfMLk88xqWun2m8c2EBA/viewform?usp=header" target="_blank">Order</a>
+</div>
+
+</div>
+
+<div class="instagram">
+<h2>Follow us</h2>
+<a href="https://instagram.com/halo.dac" target="_blank">Follow @halo.dac</a>
+</div>
+
+<footer>
+<p>© 2026 HALO Clothing</p>
+</footer>
+
+</body>
+</html>
